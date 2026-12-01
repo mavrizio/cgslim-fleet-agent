@@ -8,6 +8,7 @@ Due parti:
 Il registro diventa ISSUES.md nel repo: e' il canale verso lo sviluppo.
 """
 import json
+import sys
 import re
 import time
 from datetime import datetime, timedelta, timezone
@@ -450,13 +451,22 @@ def run(send: bool = True, force: bool = False) -> dict:
 
     if send:
         n_open = sum(1 for i in issues if i["status"] == "open")
-        notify.email(f"[CGSLIM Flotta] Report {datetime.now(ROME):%d/%m} · {n_open} problemi aperti",
-                     report, _html(report))
+        # l'email non deve fermare Telegram ne' il commit del report: il 30/11 e l'1/12
+        # il login SMTP falliva e non e' arrivato niente, nemmeno su Telegram
+        mail_error = None
+        try:
+            notify.email(f"[CGSLIM Flotta] Report {datetime.now(ROME):%d/%m} · {n_open} problemi aperti",
+                         report, _html(report))
+        except Exception as e:  # noqa: BLE001 - qualunque guasto della posta
+            mail_error = f"{type(e).__name__}: {e}"
+            print(f"email non inviata: {mail_error}", file=sys.stderr)
         replies = "".join(f"\n• <b>{n['id']}</b>{' 🗄' if n['status'] == 'done' else ''}: {notify.esc(n['reply'])}"
                           for n in answered)
         notify.telegram("📋 <b>Report flotta</b>\n" + notify.esc(summary)
                         + (f"\n\n💬 <b>Le tue note</b>{replies}" if replies else "")
-                        + "\n\n<i>Dettagli via email</i>")
+                        + ("\n\n⚠️ <b>Email non inviata</b> (" + notify.esc(mail_error[:120])
+                           + "): il report completo e' in reports/ su GitHub" if mail_error
+                           else "\n\n<i>Dettagli via email</i>"))
     return usage
 
 
