@@ -1,6 +1,7 @@
 """cgslim-agent: controllo della flotta CGSLIM.
 
-  python -m agent.cli check [--dry-run]   livello 1, ogni 15 min (timer systemd)
+  python -m agent.cli check [--dry-run] [--now]  livello 1, ogni 15 min (timer systemd);
+                                          Telegram: riassunto max 1/ora, 11-20 (vedi config)
   python -m agent.cli status              stampa i problemi aperti adesso, senza inviare
   python -m agent.cli telegram-chat-id    legge il chat_id dopo /start al bot
   python -m agent.cli daily [--no-send] [--force]  livello 2, report giornaliero con Claude (timer 10:00)
@@ -18,13 +19,18 @@ ICON = {"crit": "🔴", "warn": "🟠", "info": "⚪"}
 CHECK_WINDOW_H = 0.5  # eventi puntuali: un po' piu' del passo del timer, il doppione lo toglie state
 
 
-def _fmt(f: checks.Finding) -> str:
-    line = f"{ICON[f.severity]} <b>{notify.esc(f.title)}</b>"
-    if f.detail:
-        line += f"\n    {notify.esc(f.detail)}"
-    if f.data.get("devices"):
-        line += f"\n    <i>{notify.esc(', '.join(f.data['devices']))}</i>"
+def _fmt(f: dict) -> str:
+    """f: voce della coda (state._item)."""
+    line = f"{ICON[f['severity']]} <b>{notify.esc(f['title'])}</b>"
+    if f.get("detail"):
+        line += f"\n    {notify.esc(f['detail'])}"
+    if f.get("devices"):
+        line += f"\n    <i>{notify.esc(', '.join(f['devices']))}</i>"
     return line
+
+
+def _by_severity(items: list[dict]) -> list[dict]:
+    return sorted(items, key=lambda f: (checks.SEVERITY_ORDER.get(f["severity"], 9), f["title"]))
 
 
 def cmd_check(args) -> int:
@@ -35,23 +41,32 @@ def cmd_check(args) -> int:
     findings = checks.run_all(devices, events, CHECK_WINDOW_H) + checks.check_server()
     st = state.load()
     new, repeat, resolved = state.diff(st, findings)
+    state.enqueue(st, new, repeat, resolved)  # parte col riassunto orario, non subito
+    digest = state.take_digest(st, force=args.now)
 
-    parts = []
-    if new:
-        parts.append("<b>Nuovi problemi</b>\n" + "\n".join(_fmt(f) for f in new))
-    if repeat:
-        parts.append("<b>Ancora aperti</b>\n" + "\n".join(_fmt(f) for f in repeat))
-    if resolved:
-        parts.append("<b>Risolti</b>\n" + "\n".join(f"✅ {notify.esc(r['title'])}" for r in resolved))
-    online = sum(1 for d in devices if d["age_s"] < 35 * 60)
-    msg = f"🛠 <b>Flotta CGSLIM</b> · {online}/{len(devices)} online\n\n" + "\n\n".join(parts) if parts else ""
+    msg = ""
+    if digest:
+        parts = []
+        if digest["new"]:
+            parts.append("<b>Nuovi problemi</b>\n" + "\n".join(_fmt(f) for f in _by_severity(digest["new"])))
+        if digest["repeat"]:
+            parts.append("<b>Ancora aperti</b>\n" + "\n".join(_fmt(f) for f in _by_severity(digest["repeat"])))
+        if digest["resolved"]:
+            parts.append("<b>Risolti</b>\n" + "\n".join(f"✅ {notify.esc(r['title'])}"
+                                                         for r in digest["resolved"]))
+        online = sum(1 for d in devices if d["age_s"] < 35 * 60)
+        msg = f"🛠 <b>Flotta CGSLIM</b> · {online}/{len(devices)} online\n\n" + "\n\n".join(parts)
 
     if args.dry_run:
-        print(msg or "(niente da inviare)")
-        print(f"\n[dry-run] aperti: {len(findings)}, nuovi {len(new)}, ripetuti {len(repeat)}, risolti {len(resolved)}")
+        box = st.get("outbox") or {}
+        print(msg or "(niente da inviare in questo giro)")
+        print(f"\n[dry-run] aperti: {len(findings)}, nuovi {len(new)}, ripetuti {len(repeat)}, "
+              f"risolti {len(resolved)}; in coda: " + ", ".join(f"{k} {len(v)}" for k, v in box.items()))
         return 0
     if msg:
         notify.telegram(msg)
+    if digest:
+        state.mark_digest_sent(st)
     state.save(st)  # dopo l'invio: se Telegram fallisce, il prossimo giro ritenta
     return 0
 
@@ -109,6 +124,7 @@ def main() -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check")
     c.add_argument("--dry-run", action="store_true")
+    c.add_argument("--now", action="store_true", help="manda subito il riassunto, ignora fascia oraria e pausa")
     c.set_defaults(fn=cmd_check)
     sub.add_parser("status").set_defaults(fn=cmd_status)
     sub.add_parser("telegram-chat-id").set_defaults(fn=cmd_chat_id)

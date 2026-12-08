@@ -3,8 +3,9 @@
 Ogni regola produce Finding con una chiave stabile (regola + macchina): la
 stessa chiave tra un giro e l'altro e' lo stesso problema ancora aperto.
 Severita':
-  crit  Telegram subito, ripetuto ogni RENOTIFY_HOURS finche' resta aperto
-  warn  Telegram subito una volta, poi solo nel report giornaliero
+  crit  Telegram, ripetuto ogni RENOTIFY_HOURS finche' resta aperto
+  warn  Telegram una volta, poi solo nel report giornaliero
+Telegram non parte subito: riassunto orario in fascia (state.take_digest).
   info  solo nel report giornaliero
 """
 import json

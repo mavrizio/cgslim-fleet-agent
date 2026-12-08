@@ -45,3 +45,12 @@ CLOCK_SKEW_WARN_S = 120
 RENOTIFY_HOURS = 12          # un problema critico ancora aperto si ripete ogni 12 h
 # Minuti di persistenza prima del primo avviso, per gli stati che vanno e vengono
 DEBOUNCE_MIN = {"pos_error": 30, "runtime_stale": 15, "app_not_running": 15}
+
+# Telegram del livello 1 (decisione utente 2026-12-08: troppi messaggi, si finiva per
+# ignorarli). Il check gira ogni 15 min ma gli avvisi vanno in coda e partono in un
+# solo messaggio riassuntivo: al massimo uno ogni ora, solo in questa fascia oraria
+# (ora italiana, [inizio, fine): 21 = l'ultimo parte verso le 20). Il report delle
+# 10:00 resta com'e'; quello che e' in coda da prima del report non viene ripetuto.
+DIGEST_HOURS = (11, 21)
+DIGEST_MIN_GAP_MIN = 55      # 55 e non 60: il timer non scatta al secondo preciso
+DAILY_REPORT_HOUR = 10
