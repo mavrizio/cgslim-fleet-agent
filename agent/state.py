@@ -144,3 +144,47 @@ def take_digest(state: dict, force: bool = False) -> dict | None:
 def mark_digest_sent(state: dict) -> None:
     state["outbox"] = {"new": {}, "repeat": {}, "resolved": {}}
     state["last_digest"] = _now().isoformat()
+
+
+# --- Urgenti -----------------------------------------------------------------
+
+def take_urgent(state: dict, findings: list[Finding]) -> list[dict]:
+    """Avvisi da mandare SUBITO (regole in config.URGENT_*); li toglie dalla coda oraria."""
+    from zoneinfo import ZoneInfo
+
+    now = _now()
+    local = now.astimezone(ZoneInfo("Europe/Rome"))
+    start, end = cfg.URGENT_HOURS
+    if not start <= local.hour < end:
+        return []
+    today = local.date().isoformat()
+    slots = {k: v for k, v in (state.get("urgent_sent") or {}).items() if v == today}
+    box = state.setdefault("outbox", {"new": {}, "repeat": {}, "resolved": {}})
+    out = []
+    for f in findings:
+        rec = state.get("open", {}).get(f.key)
+        if rec is None or rec.get("urgent_at") or rec.get("last_sent") is None:
+            continue  # mai urgente prima che passi il debounce normale
+        if f.device_id is None:
+            if f.rule not in cfg.URGENT_FLEET or \
+                    len(f.data.get("devices") or []) < cfg.URGENT_FLEET_MIN_DEVICES:
+                continue
+            slot = f"fleet:{f.rule}"
+        elif f.rule in cfg.URGENT_NOW:
+            slot = f.device_id
+        elif f.rule in cfg.URGENT_AFTER_MIN:
+            if now - datetime.fromisoformat(rec["first_seen"]) < timedelta(minutes=cfg.URGENT_AFTER_MIN[f.rule]):
+                continue
+            slot = f.device_id
+        else:
+            continue
+        if slot in slots:
+            continue
+        slots[slot] = today
+        rec["urgent_at"] = now.isoformat()
+        rec["last_sent"] = now.isoformat()  # conta come avviso mandato (per il "risolto")
+        box["new"].pop(f.key, None)
+        box["repeat"].pop(f.key, None)
+        out.append(_item(f, now))
+    state["urgent_sent"] = slots
+    return out

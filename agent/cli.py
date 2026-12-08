@@ -42,7 +42,12 @@ def cmd_check(args) -> int:
     st = state.load()
     new, repeat, resolved = state.diff(st, findings)
     state.enqueue(st, new, repeat, resolved)  # parte col riassunto orario, non subito
+    urgent = state.take_urgent(st, findings)  # tranne questi: subito, messaggio a parte
     digest = state.take_digest(st, force=args.now)
+
+    urgent_msg = ""
+    if urgent:
+        urgent_msg = "🚨 <b>URGENTE · Flotta CGSLIM</b>\n\n" + "\n".join(_fmt(f) for f in _by_severity(urgent))
 
     msg = ""
     if digest:
@@ -59,10 +64,13 @@ def cmd_check(args) -> int:
 
     if args.dry_run:
         box = st.get("outbox") or {}
-        print(msg or "(niente da inviare in questo giro)")
+        print(urgent_msg + "\n" if urgent_msg else "", end="")
+        print(msg or "(niente riassunto in questo giro)")
         print(f"\n[dry-run] aperti: {len(findings)}, nuovi {len(new)}, ripetuti {len(repeat)}, "
-              f"risolti {len(resolved)}; in coda: " + ", ".join(f"{k} {len(v)}" for k, v in box.items()))
+              f"risolti {len(resolved)}, urgenti {len(urgent)}; in coda: " + ", ".join(f"{k} {len(v)}" for k, v in box.items()))
         return 0
+    if urgent_msg:
+        notify.telegram(urgent_msg)
     if msg:
         notify.telegram(msg)
     if digest:

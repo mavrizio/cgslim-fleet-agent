@@ -54,3 +54,14 @@ DEBOUNCE_MIN = {"pos_error": 30, "runtime_stale": 15, "app_not_running": 15}
 DIGEST_HOURS = (11, 21)
 DIGEST_MIN_GAP_MIN = 55      # 55 e non 60: il timer non scatta al secondo preciso
 DAILY_REPORT_HOUR = 10
+
+# Urgenti: scavalcano la coda e partono subito, in un messaggio a parte (decisione
+# utente 2026-12-08). Solo cio' che ferma gli incassi e non si sistema da solo, o
+# che tocca un cliente/soldi, o lo stesso guasto su tante macchine insieme.
+URGENT_HOURS = (9, 21)       # fuori fascia restano nel riassunto/report (di notte sono spente)
+URGENT_NOW = {"gmi_blocked", "serial_recovery_exhausted", "gate_short_change"}
+URGENT_AFTER_MIN = {"app_not_running": 30, "serial_missing": 30}  # solo se dura
+URGENT_FLEET = {"pos_error", "app_down", "gmi_flash_failed"}      # raggruppati, >= 3 macchine
+URGENT_FLEET_MIN_DEVICES = 3
+# Freno: al massimo un urgente per macchina (o per guasto di flotta) al giorno, e lo
+# stesso problema aperto non torna mai urgente
