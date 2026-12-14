@@ -1,35 +1,30 @@
 # Registro problemi flotta CGSLIM
 
-Aggiornato dall'agente il 13/12/2026 10:03. Una voce per causa; MHD senza zeri. Generato: non modificare a mano.
+Aggiornato dall'agente il 14/12/2026 10:03. Una voce per causa; MHD senza zeri. Generato: non modificare a mano.
 
 ## Aperti
 
 <a id="cg-003"></a>
 
-### CG-003 · POS: 24350 'refused' quinto giorno, 7 carte senza approvazione; 37008 ~97 h; 37109 regolare con carte
+### CG-003 · POS: 24350 'refused' sesto giorno, nessuna carta approvata; 37008 ~121 h; 37109 regolare con 21 carte
 
-- **Area:** pos · **Gravita':** high · **Visto:** 2026-10-31 → 2026-12-13
+- **Area:** pos · **Gravita':** high · **Visto:** 2026-10-31 → 2026-12-14
 - **Macchine:** 24350, 37008, 20451, 37109, 37119, 36804, 36805, 37114, 37115, 37116, 37141, 37113, 21784, 37111, 37112, 24338, 24349, 16234, 28416, 21786, 34600
-- **Prove:** 12-13/12, orari locali.
+- **Prove:** 13-14/12, orari locali.
 24350 (4.21.01):
-- 16 transazioni tra le 11:16 e le 19:28, 9 cash approvate;
-- 7 carte: 4 annullate, 3 'nessuna carta' (12:56, 13:00, 17:39), nessuna approvata;
-- oggi accesa alle 09:12: 'Connection refused', down_s 39463 con uptime 2889;
-- pos_error get_advanced_config di nuovo dalle 09:17.
-37008 (lab): refused, down_s 351085 (~97 h), 23 vendite cash.
-37109 (SLIM-200):
-- 92 transazioni, 90 approvate (71 cash, 21 card_p95);
-- codice 90 senza nota alle 10:13 di ieri;
-- carta approvata alle 09:48 di oggi con la nota 'POS riattivato dopo codice 90'.
-Nota di riattivazione anche su:
-- 34600 alle 19:21 (poi rifiutata dalla banca, codice 04);
-- 37141 alle 09:38;
-- 16234.
-34600: POS IDLE tutto ieri, ma 1 sola carta su 30 transazioni.
+- 15 transazioni tra le 11:23 e le 21:55: 9 cash approvate, 6 carte (4 annullate, 2 'nessuna carta' alle 12:18 e 21:55), nessuna approvata;
+- oggi accesa alle 09:12, 'Connection refused', down_s 39446 con uptime 2889;
+- avviso get_advanced_config dalle 09:17.
+37008 (lab): refused, down_s 437279 (~121 h), 26 vendite cash.
+37109:
+- 83 transazioni su 83 approvate (21 card_p95);
+- avviso 'get_advanced_config non riuscito (timeout)' alle 09:47, ma il POS risulta IDLE e connesso.
+Codice 90 senza nota su SLIM-200 (non ancora 208): 16234 alle 13:38, 37116 alle 15:47.
+Riattivazione riuscita: 37113 alle 11:27, 36805 (carta approvata).
 20451 e 21786 offline.
-- **Ipotesi:** 24350, 37008 e 20451: il terminale rifiuta il TCP (spento o sessione bloccata), non e' il Pi.
-Sulla 24350 le carte arrivano comunque al cliente: forse il POS risponde a tratti. Non confermato.
-Su SLIM-200 la riattivazione dopo il codice 90 avviene, ma non sempre.
+- **Ipotesi:** 24350 e 37008: il terminale rifiuta il TCP (spento o sessione bloccata), non e' il Pi.
+Su SLIM-200 la riattivazione dopo il codice 90 non e' sistematica: normale prima della 208.
+37109: errore di get_advanced_config transitorio. Non confermato.
 - **Proposta:** Campo Parma: spegnere e riaccendere il POS della 24350, controllare IP e porta ECR.
 Lab: POS della 37008.
 Maurizio:
@@ -40,19 +35,23 @@ Maurizio:
 
 <a id="cg-004"></a>
 
-### CG-004 · Seriale GMI assente (BG03E): 32996 e 25158 anche stamattina, recuperate; ora entrambe sulla 72
+### CG-004 · Seriale GMI assente (BG03E): 32996 e 25158 anche oggi, recuperate; restano sulla 72
 
-- **Area:** hardware · **Gravita':** high · **Visto:** 2026-11-01 → 2026-12-13
+- **Area:** hardware · **Gravita':** high · **Visto:** 2026-11-01 → 2026-12-14
 - **Macchine:** 25158, 32996, 37116, 77700011, 24338
-- **Prove:** 13/12:
-- 32996 (BG03ER1N): serial_missing not_enumerated ed eccezione ttyUSB0 alle 09:04 (uptime 113); reboot alle 09:08 (uptime 54), serial_recovery alle 09:09;
-- 25158 (BG03ES5F): stessa sequenza alle 09:22 (uptime 109); reboot alle 09:26 (uptime 55), serial_recovery alle 09:27.
-Sul bus USB c'e' solo l'ILITEK su 1-1.2. Nessun recovery_exhausted.
-Dopo il recupero tutte e due hanno schermata 72 e tramogge 0,1,0 (CG-014).
-Vendite del 12/12: 32996 6 su 10, 25158 26 su 32.
+- **Prove:** 14/12.
+32996 (BG03ER1N):
+- serial_missing not_enumerated ed eccezione ttyUSB0 alle 09:03 (uptime 113);
+- reboot alle 09:07 (uptime 55), serial_recovery alle 09:08.
+25158 (BG03ES5F):
+- stessa sequenza alle 09:22 (uptime 114);
+- reboot alle 09:26 (uptime 50), serial_recovery alle 09:27.
+Sul bus USB solo l'ILITEK su 1-1.2. Nessun recovery_exhausted.
+Dopo il recupero: schermata 72, tramogge 0,1,0 su entrambe. La 25158 mandava gia' SCN72 e HPS0 1 0 17 s dopo l'avvio dell'app.
+Vendite del 13/12: 25158 19 su 22, 32996 3 su 5.
 37116 (BG03ER0O): accesa alle 08:54 senza errori.
 - **Ipotesi:** Lotto FT232R BG03E e/o chip alimentato a ritroso dalla GMI. Non confermato.
-Da verificare se il riavvio del solo Pi con la GMI gia' accesa lasci la tramoggia monete non disponibile.
+La 36842, senza serial_missing, e' anch'essa sulla 72: la 72 non dipende solo dal recupero seriale.
 - **Proposta:** Campo Parma: cavo AL05 su 32996 e 25158.
 Udine: sostituire il BG03ER0O della 37116.
 Pi (prossimo rilascio):
@@ -64,26 +63,25 @@ Pi (prossimo rilascio):
 
 <a id="cg-005"></a>
 
-### CG-005 · Sottotensione: 24349 11 episodi ieri; 29597 episodio alle 19:47; 24350 0xd0000; 4 macchine 0x50000 stamattina
+### CG-005 · Sottotensione: 24349 nessun avviso dopo le 15:47 di ieri; 0x50000 su 24350, 29597, 33089 e 37111
 
-- **Area:** hardware · **Gravita':** high · **Visto:** 2026-11-01 → 2026-12-13
+- **Area:** hardware · **Gravita':** high · **Visto:** 2026-11-01 → 2026-12-14
 - **Macchine:** 37119, 24349, 24254, 24338, 33089, 20451, 24350, 26087, 23718, 36804, 29597, 25254, 37111, 25356, 77700011
-- **Prove:** 12/12, orari locali.
-24349, 11 avvisi di sottotensione ADESSO (0x50005):
-- 12:17, 13:47, 14:32, 15:17-15:47, 16:32, 17:17, 17:47;
-- 18:47, 19:17-20:02, 20:32, 21:32-21:47.
-Ultimo report alle 22:45 con 0x50000.
-29597: sottotensione ADESSO alle 19:47; oggi 0x50000 dopo l'accensione delle 06:53 (quinto giorno).
-24350: 0xd0000 dalle 14:47 a sera; oggi 0x50000 dopo l'accensione delle 09:12.
-25254: 0x50000 alle 19:47; oggi 0x0.
-33089: oggi 0x50000.
-37111: 0x50000, uptime 924437 (~10,7 giorni).
-37119, 24254, 20451 e 77700011 offline.
-- **Ipotesi:** 24349: alimentatore del Pi debole, il caso peggiore della flotta.
-29597 e 24350: sottotensione all'avvio e a tratti.
-Alimentazione della 37119 forse sistemata l'11/12. Non confermato.
-- **Proposta:** Hardware/campo, alimentatore e cavo del Pi in quest'ordine:
-1. 24349 (Parma);
+- **Prove:** 13/12, orari locali.
+24349:
+- sottotensione ADESSO (0x50005) alle 12:02, dalle 14:02 alle 14:17 e alle 14:47 (3 avvisi; il 12/12 erano 11);
+- riavvio alle 15:47, poi nessun avviso; ultimo report alle 22:50 con 0x50000.
+Oggi 0x50000 dopo l'accensione:
+- 24350 (09:12);
+- 29597 (06:54, sesto giorno);
+- 33089 (07:57);
+- 37111, uptime 1011025 (~11,7 giorni).
+25254 a 0x0.
+24254, 20451 e 77700011 offline con 0x50005/0x50000 nell'ultimo dato.
+- **Ipotesi:** 24349: alimentatore del Pi debole. Il riavvio delle 15:47 sembra un intervento sul posto (CG-029); se e' stato cambiato l'alimentatore, potrebbe spiegare lo stop degli avvisi. Non confermato.
+29597 e 24350: sottotensione all'avvio.
+- **Proposta:** Hardware/campo, alimentatore e cavo del Pi:
+1. 24349: chiedere se ieri e' stato cambiato; se no, cambiarlo;
 2. 24254 (Aprilia);
 3. 29597 (Aprilia);
 4. 24350 (Parma).
@@ -92,21 +90,21 @@ Da tenere d'occhio: 37111 e 33089.
 
 <a id="cg-009"></a>
 
-### CG-009 · 24254 (Aprilia): diciottesima mattina spenta
+### CG-009 · 24254 (Aprilia): diciannovesima mattina spenta
 
-- **Area:** campo · **Gravita':** high · **Visto:** 2026-11-02 → 2026-12-13
+- **Area:** campo · **Gravita':** high · **Visto:** 2026-11-02 → 2026-12-14
 - **Macchine:** 24254
-- **Prove:** Ultimo report il 25/11 alle 10:26 (0x50005); offline da 25893 min.
+- **Prove:** Ultimo report il 25/11 alle 10:26 (0x50005); offline da 27333 min.
 Aprilia accese oggi:
 - 24866 alle 05:42;
 - 29598 alle 06:46;
-- 29597 alle 06:53;
+- 29597 alle 06:54;
 - 26087 alle 07:30.
-Vendite del 12/12:
-- 26087: 17 su 18;
-- 29597: 15 su 15;
-- 29598: 15 su 15;
-- 24866: 9 su 11.
+Vendite del 13/12:
+- 26087: 28 su 31;
+- 29597: 21 su 21;
+- 29598: 20 su 21;
+- 24866: 11 su 14.
 - **Ipotesi:** Alimentatore o cavo del Pi insufficiente, oppure macchina staccata. Non confermato.
 - **Proposta:** Campo Aprilia:
 1. sostituire alimentatore e cavo del Pi;
@@ -116,104 +114,99 @@ Vendite del 12/12:
 
 <a id="cg-018"></a>
 
-### CG-018 · Udine: 37119 offline per la seconda mattina; 37113 accesa alle 04:48 per la dodicesima volta; le altre regolari
+### CG-018 · Udine: 37119 offline per la terza mattina; 37113 accesa verso le 04:48; 37109 due avvii stamattina
 
-- **Area:** campo · **Gravita':** high · **Visto:** 2026-11-09 → 2026-12-13
+- **Area:** campo · **Gravita':** high · **Visto:** 2026-11-09 → 2026-12-14
 - **Macchine:** 37113, 37119, 36804, 36805, 37114, 37115, 37116, 37111, 37112, 37008, 28418, 37108, 37109, 37110, 37117, 37118, 33326, 23718, 77700011, 24338
-- **Prove:** 37119: offline dall'11/12 alle 15:02 (2577 min), non accesa ne' ieri ne' oggi.
-37113: reboot alle 05:15 (uptime 1622, accesa verso le 04:48), dodicesima mattina.
-- ultimi report prima dei buchi: 11:04, 12:25, 21:19, 00:07, 05:16, 06:20 e 08:13;
-- vendite solo tra le 16:59 e le 23:03, 13 su 14.
-Udine accese oggi:
-- 37115 alle 08:08;
-- 37109 alle 08:18;
+- **Prove:** 37119: offline dall'11/12 alle 15:02 (4017 min).
+37113:
+- primo report alle 08:12 con uptime 12267: accesa verso le 04:48, tredicesima mattina;
+- 13/12: vendite dalle 10:46, 17 approvate su 24;
+- ultimi report prima dei buchi: 10:44, 12:51, 14:49, 17:09, 21:41, 22:51 e 00:09.
+37109:
+- reboot alle 08:19 (uptime 137), poi lock alle 09:17 e reboot alle 09:19 (uptime 51);
+- repo_healed stale_lock alle 09:20.
+Accensioni di oggi:
+- 37115 alle 08:06;
 - 37112 alle 08:33;
 - 37114 alle 08:48;
 - 36804 alle 08:52;
 - 37116 alle 08:54;
 - 36805 alle 09:03.
-37111 sempre accesa (~10,7 giorni).
-Vendite del 12/12:
-- 37109: 90 su 92;
-- 36804: 47 su 47;
-- 37112: 32 su 32;
-- 37114: 32 su 32;
-- 36805: 27 su 28;
-- 37116: 15 su 16;
-- 37115: 14 su 14;
-- 37111: 11 su 11.
+Vendite del 13/12:
+- 37109: 83 su 83;
+- 36804: 39 su 39;
+- 37112: 31 su 32;
+- 37116: 22 su 23;
+- 36805: 21 su 22;
+- 37114: 18 su 18;
+- 37115: 10 su 10;
+- 37111: 5 su 5.
 Ancora offline: 37108, 37110, 37117 e 37118 dal 20/11; 33326 e 23718 dal 18/11.
-- **Ipotesi:** 37119: lasciata spenta dopo l'intervento dell'11/12, oppure guasto GMI/alimentazione. Non confermato.
+- **Ipotesi:** 37119: lasciata spenta dopo l'intervento dell'11/12, oppure guasto GMI o alimentazione. Non confermato.
 37113: qualcosa la riaccende verso le 04:50; la rete e' instabile.
-Non si sa se tra le 11 e le 17 la 37113 non ha venduto o se le transazioni non sono arrivate.
+37109: il lock git rimasto indica uno spegnimento brusco verso le 09:17 (stacco o intervento). Non confermato.
 - **Proposta:** Udine:
 - 37119: chiedere al tecnico in che stato l'ha lasciata; controllare cavo seriale e GMI, test 8.4;
-- 37113: timer, router e SIM.
+- 37113: timer, router e SIM;
+- 37109: chiedere se stamattina alle 09:17 e' stata spenta.
 Dashboard: centro alla 37109.
 - **Gia' noto:** golden SD (CG-<seriale>); Aggiornamenti bloccati (repo_healed); Pagamenti bloccati perche' la GMI non sente il Pi (gmi_hostlink)
 
 <a id="cg-020"></a>
 
-### CG-020 · Rete: 21784 e 37113 a buchi; 32995 riavviata due volte stamattina; 502 di gitlab alle 07:15 (lato server)
+### CG-020 · Rete: 21784 e 37113 a buchi, 21784 non accesa alle 10:00; 32995 regolare oggi
 
-- **Area:** hardware · **Gravita':** high · **Visto:** 2026-11-11 → 2026-12-13
+- **Area:** hardware · **Gravita':** high · **Visto:** 2026-11-11 → 2026-12-14
 - **Macchine:** 21784, 37113, 24349, 29597, 29598, 25355, 21786, 32995
 - **Prove:** 21784:
-- 12/12: reboot alle 10:20 con uptime 3409 (Pi acceso da ~57 min prima di riuscire a riportare);
-- ultimi report prima dei buchi alle 10:20, 13:00, 18:40 e 19:44;
-- oggi report dalle 09:00 (uptime 3384, accesa verso le 08:04);
-- update_failed DNS/443 alle 10:20, 13:00, 16:44, 09:00 e 09:26, tutti rientrati.
-37113:
-- update_failed rientrati alle 10:00, 10:40, 12:02, 16:45, 00:07, 05:15, 06:20, 07:05, 09:09, 09:33 e 09:57;
-- buchi di report in CG-018.
-32995:
-- ieri nessun buco di rete;
-- oggi reboot alle 09:17 e alle 09:39 (uptime 121 entrambi): riaccensione completa 22 minuti dopo la prima.
-13/12 alle 07:15: errore 502 su 37111, 25355, 29597 e 24866 insieme, rientrato in 1-2 minuti.
-- **Ipotesi:** 21784 e 37113: LTE instabile (SIM, router o antenna). Il Pi si accende ma non raggiunge la rete per decine di minuti.
-Il 502 delle 07:15 e' del server gitlab, non delle macchine.
-32995: il secondo avvio puo' essere un intervento o uno stacco di corrente. Non confermato.
-- **Proposta:** Campo Tiburtino: SIM, antenna e router della 21784.
+- 13/12: ultimi report prima dei buchi alle 09:59, 11:54, 13:19, 16:46 e 18:12;
+- update_failed DNS/443 alle 15:09 e alle 20:31, rientrati;
+- ultimo report alle 20:48 (uptime 45867), alle 10:00 di oggi non ancora online.
+37113: update_failed rientrati alle 22:22 (2), 22:51, 23:38, 23:53 e 08:12.
+33957: update_failed DNS alle 16:31, rientrato.
+32995: oggi una sola accensione, alle 09:17 (uptime 121).
+- **Ipotesi:** 21784 e 37113: LTE instabile (SIM, router o antenna).
+32995: il doppio avvio di ieri era un episodio isolato.
+- **Proposta:** Campo Tiburtino: SIM, antenna e router della 21784; verificare che si accenda.
 Udine: router e SIM della 37113.
-Parma: chiedere se stamattina alle 09:37 qualcuno ha spento e riacceso la 32995.
-Maurizio: escludere dall'avviso i fallimenti rientrati e quelli simultanei su piu' macchine (server).
+Maurizio: escludere dall'avviso i fallimenti rientrati.
 - **Gia' noto:** Aggiornamenti bloccati (update_failed, rete/SIM)
 
 <a id="cg-029"></a>
 
-### CG-029 · 24349 (Parma): accesa alle 10:26 ieri, 7 vendite cash, 11 episodi di sottotensione
+### CG-029 · 24349 (Parma): intervento ieri alle 15:47-16:01, ora MOD12 con carte; stamattina non ancora accesa
 
-- **Area:** campo · **Gravita':** high · **Visto:** 2026-11-19 → 2026-12-13
+- **Area:** campo · **Gravita':** high · **Visto:** 2026-11-19 → 2026-12-14
 - **Macchine:** 24349
-- **Prove:** 12/12:
-- reboot alle 10:26 (uptime 136), decimo giorno alla stessa ora;
-- avvio_app con pi_tx_gap 23,1 s, sblocco in 10 s;
-- 7 vendite cash approvate tra le 13:23 e le 19:08 (l'11/12 erano 0);
-- 11 avvisi di sottotensione ADESSO (CG-005);
-- ultimo report alle 22:45.
-Oggi alle 10:00 offline da 674 min. Le altre Parma accese tra le 08:26 (25157) e le 09:39 (32995).
-Ultimo stato: mod 2, schermata 71, tramogge 1,0,0, 0x50000, nessuna carta nelle 24 h.
-- **Ipotesi:** Timer impostato verso le 10:25, piu' alimentatore del Pi debole. Con mod 2 e schermata 71 vende solo in contanti. Non confermato.
+- **Prove:** 13/12:
+- reboot alle 10:26 (uptime 138);
+- alle 15:47 un secondo reboot (uptime 57); prima la GMI mandava SCN71 e HPS1 0 0;
+- alle 16:01 la GMI riparte (avvio_gmi);
+- ora mod 12, schermata 70, tramogge 1,1,0;
+- 24 transazioni tra le 11:15 e le 22:05: 21 approvate, 13 con carta, card_activity ok 10;
+- avvisi di sottotensione solo prima delle 15:47.
+Oggi alle 10:00 offline da 669 min (ultimo report 22:50).
+- **Ipotesi:** Intervento sul posto ieri pomeriggio: modalita' e tramoggia sistemate, forse anche l'alimentazione. Il timer resta verso le 10:25. Non confermato.
 - **Proposta:** Campo Parma:
-1. alimentatore e cavo del Pi;
-2. orario del timer;
-3. tramoggia 2 e mod 2; fare una vendita di prova con carta.
+1. chiedere cosa e' stato fatto ieri (alimentatore? mod?);
+2. sistemare l'orario del timer.
+Se l'accensione di oggi resta senza sottotensione ADESSO, togliere la 24349 dalle priorita' di CG-005.
 - **Gia' noto:** collegata a CG-005
 
 <a id="cg-030"></a>
 
-### CG-030 · 21784: altri 8 codice 20 ieri, nessuna carta approvata dal 20/11
+### CG-030 · 21784: 1 codice 20 ieri, nessuna carta approvata dal 20/11
 
-- **Area:** pos · **Gravita':** high · **Visto:** 2026-11-20 → 2026-12-12
+- **Area:** pos · **Gravita':** high · **Visto:** 2026-11-20 → 2026-12-13
 - **Macchine:** 21784
-- **Prove:** 12/12: 34 transazioni tra le 10:43 e le 20:00.
-- 25 cash approvate;
-- 8 carte con 'POS non configurato (codice 20)': 10:48, 12:04, 18:12 (2), 18:13, 19:59 (2), 20:00;
-- 1 annullata.
-card_activity ko 8, ok 0. Ultima carta approvata il 20/11.
-POS IDLE, terminale 58127169, TID 75501208, ancora senza elenco acquirer; visto anche come MDB init true all'indirizzo 10.
-- **Ipotesi:** Il terminale ha perso la configurazione dell'acquirer: manca la lista acquirer, presente sulle altre. Non confermato.
-- **Proposta:** Hardware/POS: riconfigurare acquirer del terminale 58127169 e fare una carta di prova sul posto.
+- **Prove:** 13/12: 14 transazioni tra le 10:57 e le 19:05.
+- 13 cash approvate;
+- 1 carta con 'POS non configurato (codice 20)' alle 17:54.
+Ultima carta approvata il 20/11.
+POS IDLE, terminale 58127169, TID 75501208, ancora senza elenco acquirer.
+- **Ipotesi:** Il terminale ha perso la configurazione dell'acquirer. Non confermato.
+- **Proposta:** Hardware/POS: riconfigurare l'acquirer del terminale 58127169 e fare una carta di prova.
 Maurizio: nascondere la carta dopo un codice 20.
 - **Gia' noto:** POS: altri errori
 
@@ -239,6 +232,44 @@ Nessun money_mismatch in flotta.
 Campo Tiburtino: contatori e SPARK della 25355.
 - **Gia' noto:** Credito sbagliato dalla GMI: money_mismatch (riga card_mdb con source gmi su chl_mode 3/4)
 
+<a id="cg-042"></a>
+
+### CG-042 · Tornello 37141 (Monza): nessuna vendita per tutto il 13/12
+
+- **Area:** campo · **Gravita':** high · **Visto:** 2026-12-07 → 2026-12-14
+- **Macchine:** 37141
+- **Prove:** Nessuna transazione nelle 24 h. Ultima vendita il 12/12 alle 12:59.
+Unico tentativo: il 13/12 alle 09:38, 'nessuna carta; POS riattivato dopo codice 90'.
+Stato attuale:
+- schermata 160, tramogge 1,0,0, POS IDLE;
+- uptime 577385 (~6,7 giorni);
+- ore 53 (ieri 47).
+Nessun gate_short_change.
+- **Ipotesi:** Possibili spiegazioni, nessuna confermata:
+- scivolo chiuso;
+- macchina che non accetta pagamenti (accettatori, schermata).
+- **Proposta:** Campo Monza: verificare sul posto se lo scivolo e' aperto e fare una vendita di prova (contanti e carta).
+Maurizio: confermare produzione e branch.
+- **Gia' noto:** MOD10 Tornello (scivolo a pagamento)
+
+<a id="cg-045"></a>
+
+### CG-045 · Cinecittadue: 34600 spenta da sabato sera (secondo giorno); 34601 e 34602 regolari
+
+- **Area:** campo · **Gravita':** high · **Visto:** 2026-12-09 → 2026-12-14
+- **Macchine:** 34600, 34601, 34602
+- **Prove:** 34600: ultimo report il 12/12 alle 23:21 (offline da 2079 min), non accesa per tutto il 13/12 ne' stamattina.
+34601:
+- 13/12: 10 transazioni su 10, nessun riavvio in giornata;
+- oggi accesa alle 07:11.
+34602:
+- 13/12: 5 su 5;
+- oggi accesa alle 08:41.
+- **Ipotesi:** 34600 staccata a monte o spenta. Non confermato.
+- **Proposta:** Roma: controllare alimentazione e timer della 34600 e riaccenderla.
+Maurizio: confermare che Cinecittadue resta su beta.
+- **Gia' noto:** GMI 'muta' / NCG senza bootloader (menu 9.5 ST-Link); Profilo display auto / golden SD
+
 <a id="cg-006"></a>
 
 ### CG-006 · TID di prova 97942484 anche sulla nuova 21786; ancora su 20451 e sulle macchine offline
@@ -254,41 +285,38 @@ Banco: 24338 97942485, 28418 97942488.
 
 <a id="cg-014"></a>
 
-### CG-014 · Tramogge: Parma 36842, 25158 e 32996 sulla 72 con tramoggia monete a 0
+### CG-014 · Tramogge: Parma 36842, 25158 e 32996 sulla 72 con tramoggia monete a 0; 24349 sistemata; 24866 sulla 71
 
-- **Area:** campo · **Gravita':** medium · **Visto:** 2026-11-05 → 2026-12-13
-- **Macchine:** 24349, 24338, 37008, 33180, 20451, 36842, 37112, 25158, 32996
-- **Prove:** 36842: schermata 72, tramogge 0,1,0, terzo giorno. 12/12: 6 vendite su 9 (6 con carta).
-25158: oggi 72 e 0,1,0, dopo il recupero seriale delle 09:27. Ieri 26 vendite su 32, ultima alle 19:38.
-32996: oggi 72 e 0,1,0, dopo il recupero delle 09:09. Ieri 6 su 10.
-37112: tramogge 1,1,0, 32 vendite su 32.
-33180: mod 2, schermata 40, tramogge 1,0,0, 12 vendite cash.
-24349: mod 2, schermata 71, tramogge 1,0,0.
+- **Area:** campo · **Gravita':** medium · **Visto:** 2026-11-05 → 2026-12-14
+- **Macchine:** 24349, 24338, 37008, 33180, 20451, 36842, 37112, 25158, 32996, 24866
+- **Prove:** 36842: schermata 72, tramogge 0,1,0, quarto giorno. 13/12: 28 transazioni, 16 approvate (18 tentativi con carta), 7 'nessuna carta', 5 annullate.
+25158 e 32996: oggi 72 e 0,1,0 (vendite in CG-004).
+24349: fino alle 15:47 del 13/12 SCN71 e HPS1 0 0; dopo l'intervento MOD12, schermata 70, tramogge 1,1,0.
+24866 (Aprilia, MOD12): schermata 71, tramogge 1,0,0; 11 vendite su 14 il 13/12.
+33180: mod 2, schermata 40, tramogge 1,0,0, 19 vendite cash.
 Lab: 37008 e 24338 sulla 71 con 1,0,0.
-- **Ipotesi:** 36842: tramoggia monete non disponibile per giorni, non e' il difetto breve.
-25158 e 32996: due possibilita', non confermate:
-- tramoggia monete vuota o in errore;
-- effetto del recupero seriale (riavvio del solo Pi).
-- **Proposta:** Campo Parma: tramoggia monete di 36842, 25158 e 32996; tramoggia 2 e mod 2 della 24349.
-Maurizio: confrontare con i giorni senza serial_missing; se la 72 sulle BG03E sparisce, legarla al recupero.
+- **Ipotesi:** 36842, 25158, 32996: tramoggia monete vuota o in errore per giorni, non e' il difetto breve.
+24866: tramoggia tessere (2) non disponibile, vende solo cambio monete. Non confermato.
+- **Proposta:** Campo Parma: tramoggia monete di 36842, 25158 e 32996.
+Campo Aprilia: tramoggia 2 della 24866.
 Tiburtino: confermare mod 2 della 33180.
 - **Gia' noto:** Schermata 72 'solo tessere' (MOD12); Banda 'LA MACCHINA NON DA' RESTO'
 
 <a id="cg-016"></a>
 
-### CG-016 · Errori seriali: ore in crescita su 37111 (372), 37008 (272), 24338 (264), 28418 (201); 29598 ne ~240 a ogni accensione
+### CG-016 · Errori seriali: ore in crescita su 37111 (422), 37008 (307), 24338 (309), 28418 (235); 29598 ne ~220 a ogni accensione
 
-- **Area:** hardware · **Gravita':** medium · **Visto:** 2026-11-06 → 2026-12-13
+- **Area:** hardware · **Gravita':** medium · **Visto:** 2026-11-06 → 2026-12-14
 - **Macchine:** 28418, 29598, 37008, 24338, 37111, 37141, 21784, 20451, 29597, 37119
 - **Prove:** Oggi, tra parentesi ieri:
-- 37111: ore 372 (330); lato Pi brk 117 e frame 43, invariati;
-- 37008: ore 272 (233);
-- 24338: ore 264 (220);
-- 28418: fe 96 (89), ne 86 (76), ore 201 (175);
-- 37141: ore 47 (38);
-- 29598: ne 238 a uptime 11020 (ieri 254 a 11012).
+- 37111: ore 422 (372); lato Pi brk 117 e frame 43, invariati;
+- 37008: ore 307 (272);
+- 24338: ore 309 (264);
+- 28418: fe 110 (96), ne 101 (86), ore 235 (201);
+- 37141: ore 53 (47);
+- 29598: ne 222 a uptime 11061 (ieri 238 a 11020).
 37119 offline, ultimo dato senza contatori GMI.
-- **Ipotesi:** Gli ore crescono di ~40 al giorno sulle macchine accese 24 h: causa lato GMI.
+- **Ipotesi:** Gli ore crescono di 35-50 al giorno sulle macchine accese 24 h: causa lato GMI.
 29598: il ne si accumula nelle prime ore dopo ogni accensione, linea disturbata. Non confermato.
 - **Proposta:** Maurizio:
 - origine degli ore lato GMI;
@@ -296,6 +324,29 @@ Tiburtino: confermare mod 2 della 33180.
 Lab: cavo e test 8.4 della 28418.
 Campo: test 8.4 su 29598 e 37119.
 - **Gia' noto:** Aggiornamento firmware GMI che fallisce (linea disturbata GMI verdi)
+
+<a id="cg-022"></a>
+
+### CG-022 · gmi_hostlink: di nuovo blocchi a meta' giornata (33180 senza causa; 24349 e 28416 avvio_gmi)
+
+- **Area:** pi · **Gravita':** medium · **Visto:** 2026-11-12 → 2026-12-14
+- **Macchine:** 37111, 37112, 37113, 37114, 36804, 36805, 37115, 37116, 37119, 33089, 33180, 24349, 37109, 33957, 34602, 34600, 34601, 36842, 32995, 28416
+- **Prove:** 13/12, blocchi senza riavvio del Pi:
+- 33180 (SLIM-200): locked e unlocked alle 16:01, senza causa;
+- 24349: avvio_gmi alle 16:01 (gmi_boot_ago 36 s, app su da 826 s), sblocco in 6 s;
+- 28416: avvio_gmi alle 17:21 (app su da 31000 s), sblocco in 18 s, 3 minuti dopo un errore 101 (CG-033).
+Accensioni normali, avvio_app con sblocco in 9-11 s. Eccezioni:
+- 24349 alle 10:26: pi_tx_gap 18,8 s;
+- 33089 alle 07:57: pi_tx_gap 16,4 s.
+Nessun 'linea' ne' 'pi_fermo'.
+- **Ipotesi:** 24349: GMI riavviata durante l'intervento sul posto (CG-029). Probabile, non confermato.
+28416: GMI riavviata dopo l'errore 101 (CG-033).
+33180: causa non nota, la SLIM-200 non la riporta.
+- **Proposta:** Maurizio:
+- 28416 in CG-033;
+- avvio lento di 24349 e 33089;
+- portare la 211+ su mod5 per avere la causa anche sulle SLIM-200.
+- **Gia' noto:** Pagamenti bloccati perche' la GMI non sente il Pi (evento gmi_hostlink)
 
 <a id="cg-024"></a>
 
@@ -317,6 +368,30 @@ ST-Link (9.5) con bootloader V2 e 4.20.93/98, poi riaccenderla.
 Maurizio: loggare l'indirizzo del blocco fallito.
 - **Gia' noto:** Aggiornamento firmware GMI che fallisce (gmi_flash_failed, gmi_blocked, loop RDY)
 
+<a id="cg-033"></a>
+
+### CG-033 · Errore 101 seguito da riavvio della GMI: 28416 (fw 4.21.01) il 13/12, riaperta
+
+- **Area:** firmware · **Gravita':** medium · **Visto:** 2026-11-29 → 2026-12-13
+- **Macchine:** 33089, 28416
+- **Prove:** 28416, 13/12:
+- 17:18 payout_error e 101, prod 1: due 100, unp 100, paid 0, lvl 30;
+- 17:21 gmi_hostlink avvio_gmi (gmi_boot_ago 36 s, app su da 31000 s, quindi Pi non riavviato), sblocco in 18 s.
+Nella giornata:
+- 'nessuna carta' alle 16:37, 16:39 e 17:15;
+- ultima approvata alle 17:17, ultima transazione alle 19:09.
+Oggi accesa alle 08:46: schermata 70, tramogge 1,1,0.
+Precedente: 33089 il 29/11 (fw 4.20.101).
+- **Ipotesi:** Due possibilita', nessuna confermata:
+- la GMI si riavvia dopo un errore di erogazione (watchdog o fault);
+- il tecnico l'ha spenta per sbloccare la tramoggia.
+Nei dati manca un FAULT_REPORT o #TRCFLT.
+- **Proposta:** Maurizio:
+- cercare #TRCFLT o FAULT_REPORT della 28416 alle 17:20;
+- se assente con silenzio lungo, pensare al watchdog nel percorso dell'errore 101.
+Campo Parma: chiedere se alle 17:21 qualcuno ha spento la GMI.
+- **Gia' noto:** Riavvii della GMI; Menu tecnico sordo dopo errore di erogazione (errore 101)
+
 <a id="cg-039"></a>
 
 ### CG-039 · 37113 (Udine): 'Broken pipe' durante un pagamento carta, esito H scartato perche' l'importo era diverso
@@ -330,52 +405,6 @@ POS allora appena rientrato; dopo, carte approvate (2 ok nelle 24 h). Terminale 
 - **Proposta:** Udine/POS: controllare nel giornale del terminale 58793281 se alle 10:27 c'e' un addebito da 1 euro, e in caso rimborsarlo.
 Maurizio: verificare come la 208+ gestisce H con importo diverso (avviso tipo money_mismatch) e se pos-engine su 200 blocca il main loop.
 - **Gia' noto:** POS: collegamento col terminale (CG-003, SLIM-4.20.208)
-
-<a id="cg-042"></a>
-
-### CG-042 · Tornello 37141 (Monza): 24 vendite tra le 11:05 e le 12:59, poi nessuna
-
-- **Area:** campo · **Gravita':** medium · **Visto:** 2026-12-07 → 2026-12-13
-- **Macchine:** 37141
-- **Prove:** 12/12: 25 transazioni, 24 approvate (13 card_p95, 12 cash), tutte tra le 11:05 e le 12:59.
-Dopo, niente fino alle 09:38 di oggi: carta 'nessuna carta entro il tempo; POS riattivato dopo codice 90'.
-Nessun gate_short_change.
-Stato attuale:
-- schermata 160, tramogge 1,0,0, POS IDLE;
-- uptime 490729 (~5,7 giorni);
-- ore 47 (ieri 38).
-Branch mod5, SLIM-4.20.200, fw 4.20.93.
-- **Ipotesi:** Possibili spiegazioni, nessuna confermata:
-- scivolo chiuso o fermo nel pomeriggio di sabato;
-- 24 vendite in 2 ore come prova o evento;
-- macchina che smette di accettare pagamenti.
-- **Proposta:** Campo Monza: chiedere se il tornello era in uso sabato pomeriggio e fare una vendita di prova.
-Maurizio: confermare produzione e branch (mod5 o mod10).
-- **Gia' noto:** MOD10 Tornello (scivolo a pagamento)
-
-<a id="cg-045"></a>
-
-### CG-045 · Cinecittadue: 34602 vende di nuovo; 34601 due riavvii completi nel pomeriggio; 34600 non accesa alle 10:00
-
-- **Area:** campo · **Gravita':** medium · **Visto:** 2026-12-09 → 2026-12-13
-- **Macchine:** 34600, 34601, 34602
-- **Prove:** 12/12:
-- 34602: 7 transazioni, 6 approvate (5 con carta);
-- 34601: 14 su 15; reboot alle 17:19 (uptime 132) e alle 17:45 (uptime 131), con avvio_app;
-- 34600: 29 cash approvate, 1 carta rifiutata (codice 04) alle 19:21 dopo la riattivazione del POS; ultimo report alle 23:21.
-Oggi:
-- 34601 accesa alle 07:11 (uptime 54);
-- 34602 accesa alle 08:41;
-- 34600 non ancora accesa alle 10:00 (ieri alle 09:18).
-Tutte con POS IDLE e tramogge 1,1,0 nell'ultimo dato.
-- **Ipotesi:** Riavvii della 34601 a meta' giornata: interruzione di corrente o intervento.
-34600: forse si accende piu' tardi.
-Poche carte sulla 34600 (1 su 30): forse abitudine dei clienti. Non confermato.
-- **Proposta:** Roma:
-- chiedere cosa e' successo sulla 34601 alle 17:19 e alle 17:45;
-- verificare l'orario di accensione della 34600.
-Maurizio: confermare che Cinecittadue resta su beta.
-- **Gia' noto:** GMI 'muta' / NCG senza bootloader (menu 9.5 ST-Link); Profilo display auto / golden SD
 
 <a id="cg-046"></a>
 
@@ -414,6 +443,21 @@ Il device 79748d9f (SACOA) del 09/12 non compare tra le macchine.
 - ripulire 99999901 e il Pi senza MHD dell'11/11;
 - dire a quale macchina corrisponde il device 79748d9f (SACOA).
 - **Gia' noto:** Profilo display auto / golden SD
+
+<a id="cg-012"></a>
+
+### CG-012 · Codice 31 di nuovo: 37113 alle 11:32 del 13/12
+
+- **Area:** pos · **Gravita':** low · **Visto:** 2026-11-04 → 2026-12-13
+- **Macchine:** 24254, 28418, 33957, 24866, 29597, 23718, 58888999, 33089, 25356, 24349, 37113
+- **Prove:** 13/12 sulla 37113 (SLIM-200):
+- 11:27 'nessuna carta entro il tempo; POS riattivato dopo codice 90';
+- 11:31 'nessuna carta';
+- 11:32 'rifiutata dalla banca (codice 31)'.
+Nella stessa giornata la macchina ha avuto 17 approvate su 24, con carte approvate. Nessun altro codice 31 in flotta.
+- **Ipotesi:** Rifiuto della banca su una singola carta, a ridosso della riattivazione del POS. Non confermato.
+- **Proposta:** Osservare. Se si ripete sulla 37113, controllare il giornale del terminale 58793281.
+- **Gia' noto:** POS: altri errori
 
 <a id="cg-037"></a>
 
@@ -466,25 +510,6 @@ Nessun update_failed.
 Aggiornare l'ST-Link V2J29S7.
 Chiudere se non ricapita nelle prossime installazioni.
 - **Gia' noto:** GMI 'muta' / NCG senza bootloader (menu 9.5 ST-Link)
-
-<a id="cg-022"></a>
-
-### CG-022 · gmi_hostlink: nessun blocco a meta' giornata senza riavvio; solo avvio_app alle accensioni
-
-- **Area:** pi · **Gravita':** medium · **Visto:** 2026-11-12 → 2026-12-13
-- **Macchine:** 37111, 37112, 37113, 37114, 36804, 36805, 37115, 37116, 37119, 33089, 33180, 24349, 37109, 33957, 34602, 34600, 34601, 36842, 32995
-- **Prove:** 12-13/12: tutti i blocchi coincidono con un reboot; nessun 'linea' ne' 'pi_fermo'.
-avvio_app, sblocco in 10-11 s, su: 25157, 28416, 28417, 28419, 24350, 32995, 32996, 25158, 36842, 33957, 34602, 37112, 34601.
-Eccezioni:
-- 33089 alle 07:57: sblocco in 34 s;
-- 24349 alle 10:26: pi_tx_gap 23,1 s.
-Altre macchine: pi_tx_gap 5,0 s, comprese 32995 e 36842 (prima 25 e 21 s).
-Su SLIM-200 lock/unlock senza causa solo ai riavvii (37113 alle 05:15, 21784 alle 10:20 e alle 09:00, Udine e Tiburtino al mattino).
-34601: blocchi avvio_app alle 17:19 e alle 17:45, insieme a riavvii completi (CG-045).
-- **Ipotesi:** La protezione funziona. La 24349 resta lenta all'avvio, forse per la sottotensione (CG-005). Non confermato.
-- **Proposta:** Osservazione fino al 15/12, poi chiudere se non ricompaiono blocchi a meta' giornata.
-Maurizio: avvio lento della 24349 e sblocco in 34 s della 33089.
-- **Gia' noto:** Pagamenti bloccati perche' la GMI non sente il Pi (evento gmi_hostlink)
 
 <a id="cg-036"></a>
 
@@ -577,20 +602,6 @@ Centro ancora null.
 - **Proposta:** Chiusa.
 Resta da chiedere dove si trova (CG-011) e da controllare la ventilazione se la temperatura sale.
 POS in CG-003, contatori seriali in CG-016.
-
-<a id="cg-012"></a>
-
-### CG-012 · Codice 31: nessun caso dal 27/11, voce chiusa
-
-- **Area:** pos · **Gravita':** low · **Visto:** 2026-11-04 → 2026-11-27
-- **Macchine:** 24254, 28418, 33957, 24866, 29597, 23718, 58888999, 33089, 25356, 24349
-- **Prove:** 28, 29 e 30/11: nessun codice 31 in flotta.
-Ieri solo rifiuti della banca:
-- codice 04 sulla 33957 (15:55);
-- codice 37 su 28418 (15:54) e 24338 (16:00), macchine di banco con TID di prova, seguiti da carte approvate.
-- **Ipotesi:** Il caso del 27/11 era un rifiuto della banca isolato.
-- **Proposta:** Chiusa. Riaprire se il codice 31 ricompare.
-- **Gia' noto:** POS: altri errori
 
 <a id="cg-013"></a>
 
@@ -746,18 +757,6 @@ Oggi: accensione normale alle 09:00 (avvio_app, 10 s), POS IDLE.
 - **Ipotesi:** I riavvii del 27/11 erano un intervento o uno stacco di corrente sul posto.
 - **Proposta:** Chiusa. Riaprire se ricompaiono riavvii a meta' giornata.
 - **Gia' noto:** Seriale assente al mattino; golden SD
-
-<a id="cg-033"></a>
-
-### CG-033 · 33089 (fw 4.20.101): errore 101 seguito da riavvio della GMI, non ripetuto, voce chiusa
-
-- **Area:** firmware · **Gravita':** low · **Visto:** 2026-11-29 → 2026-11-29
-- **Macchine:** 33089
-- **Prove:** Dal 30/11 al 03/12 nessun payout_error ne' avvio_gmi sulla 33089.
-Ieri 3 vendite approvate (2 cash, 1 carta). Oggi accensione normale alle 07:58 (avvio_app, 10 s); tramogge 1,1,0, schermata 70, throttled 0x0.
-- **Ipotesi:** Episodio isolato del 29/11.
-- **Proposta:** Chiusa. Riaprire se ricompare un errore 101 seguito da avvio_gmi.
-- **Gia' noto:** Riavvii della GMI; Menu tecnico sordo dopo errore di erogazione (errore 101)
 
 <a id="cg-034"></a>
 
