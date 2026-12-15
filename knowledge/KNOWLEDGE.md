@@ -145,6 +145,17 @@ di prova 97942487). Errore 01 = annullata. "nessuna carta entro il tempo" e
 Errori di `git fetch` verso gitlab-dev.dedemapp.com: di solito rete/SIM,
 transitori (update_recovered). Da SLIM-4.20.165 il gitpuller ripara il repo
 corrotto da blackout (repo_healed). Preoccupante solo se persiste giorni.
+`app.updater.skipped = "lavoro locale"` = il gitpuller salta ogni giro perche' nel
+repo ci sono file modificati: la macchina non riceve piu' aggiornamenti (34600 dal
+14/12, cambio beta -> mod5 interrotto dal riavvio forzato; sblocco via SSH).
+Da SLIM-4.21.14 sui canali i file modificati si salvano in ~/gitpuller-backup e si
+scartano da soli (`healed.how = "local_changes"`): normale, non un guasto. Resta
+"lavoro locale" solo con commit fatti a mano sulla macchina.
+Da SLIM-4.21.12 l'aggiornamento automatico si installa solo a macchina libera
+(riposo, credito zero, nessun POS in corso; fuori servizio senza credito o dopo
+2 h di rinvio): una macchina molto usata puo' metterci un po' a passare di versione.
+Prima della 4.21.12 il riavvio poteva cadere durante un pagamento (37111, 14/12:
+carta da 1 EUR approvata senza erogazione registrata).
 
 ### Schermo fermo su "erogazione" ~90 s (MOD12)
 #RUI non rilasciato; fix nel firmware 4.20.69. Se ricapita con fw >= 4.20.69 e' da
