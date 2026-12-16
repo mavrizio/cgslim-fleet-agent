@@ -151,6 +151,10 @@ repo ci sono file modificati: la macchina non riceve piu' aggiornamenti (34600 d
 Da SLIM-4.21.14 sui canali i file modificati si salvano in ~/gitpuller-backup e si
 scartano da soli (`healed.how = "local_changes"`): normale, non un guasto. Resta
 "lavoro locale" solo con commit fatti a mano sulla macchina.
+Da SLIM-4.21.15 sui canali anche i file NON tracciati che bloccano il cambio di
+ramo (git rifiuta il checkout a ogni giro, update_failed ripetuti) si salvano in
+~/gitpuller-backup e si tolgono da soli (`healed.how = "untracked_conflict"`):
+normale, non un guasto. 34600 sbloccata via SSH il 15/12 (Vittorio Guido).
 Da SLIM-4.21.12 l'aggiornamento automatico si installa solo a macchina libera
 (riposo, credito zero, nessun POS in corso; fuori servizio senza credito o dopo
 2 h di rinvio): una macchina molto usata puo' metterci un po' a passare di versione.
