@@ -12,8 +12,8 @@
  ],
  "text": "34600: lo spegnimento notturno software (NIGHT_SHUTDOWN_ENABLED) e' stato DISABILITATO APPOSTA da Maurizio il 18/12 alle 09:24 (modifica applicata alle 09:38), perche' il tecnico sosteneva che il timer che alimenta la pedana funzionasse. E' una prova: con lo spegnimento software spento, se il timer togliesse corrente il Pi si riavvierebbe ogni notte. Dal 18/12 non c'e' nessun riavvio: uptime 121 h al 23/12, Pi e router sempre alimentati, quindi il timer NON toglie corrente al Pi della 34600 (34601 e 34602 invece si riaccendono ogni mattina), oppure il Pi e' su una linea non comandata dal timer. Non e' piu' un malfunzionamento di NIGHT_SHUTDOWN: riscrivere CG-045 di conseguenza (causa = timer/cablaggio sul posto, da verificare a Roma/Cinecittadue: uscita del timer a cui e' collegato l'alimentatore del Pi, e se la mattina la pedana e' spenta). Non proporre a Maurizio di verificare NIGHT_SHUTDOWN.",
  "status": "active",
- "reply": "CG-045 riscritta: causa timer o cablaggio sul posto, tolta la verifica di NIGHT_SHUTDOWN.\nPero' i dati di oggi cambiano il quadro: la 34600 si e' riavviata ieri alle 14:32 (uptime 126) e stanotte si e' spenta (ultimo report alle 00:05, riaccesa alle 06:16). Sembra un intervento sul cablaggio ieri pomeriggio. Voce in monitoring per qualche notte.",
- "reply_date": "2026-12-24",
+ "reply": "Seconda notte di fila con la 34600 spenta (ultimo report alle 23:55, riaccesa alle 06:16): il timer ora toglie corrente al Pi. CG-045 resta in monitoring; la chiudo se si ripete stanotte.",
+ "reply_date": "2026-12-25",
  "closed": null,
  "closed_by": null
 }
